@@ -71,6 +71,11 @@ def create_server(settings, store):
         cluster_modal_state = reactive.value("none")
         offline_modal_dismissed = reactive.value(False)
         cluster_poll_trigger = reactive.value(0)
+        detected_user = get_current_user(session)
+
+        if detected_user:
+            ui.update_text("email", value=detected_user)
+            ui.update_text("developer_email", value=detected_user)
 
         def trigger_cluster_poll():
             cluster_poll_trigger.set(cluster_poll_trigger() + 1)
@@ -1732,7 +1737,7 @@ def create_server(settings, store):
             clear_form_fields()
 
         def clear_form_fields():
-            ui.update_text("email", value="")
+            ui.update_text("email", value=detected_user)
             ui.update_text("title", value="")
             ui.update_text_area("description", value="")
             ui.update_date("expected_end_date", value=date.today() + timedelta(days=14))
